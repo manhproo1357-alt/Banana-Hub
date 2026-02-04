@@ -1,0 +1,37 @@
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+
+local Window = OrionLib:MakeWindow({
+    Name = "Banana Hub Custom", 
+    HidePremium = false, 
+    SaveConfig = true, 
+    ConfigFolder = "BananaConfig"
+})
+
+local Tab = Window:MakeTab({
+	Name = "Scripts",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+Tab:AddButton({
+	Name = "Run Banana Hub (Premium)",
+	Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/manhproo1357-alt/Banana-Hub/main/nhshj"))()
+        
+        OrionLib:MakeNotification({
+            Name = "Status",
+            Content = "Đang thực thi script Banana Hub...",
+            Image = "rbxassetid://4483345998",
+            Time = 3
+        })
+  	end    
+})
+
+Tab:AddButton({
+	Name = "Destroy UI",
+	Callback = function()
+        OrionLib:Destroy()
+  	end    
+})
+
+OrionLib:Init()
